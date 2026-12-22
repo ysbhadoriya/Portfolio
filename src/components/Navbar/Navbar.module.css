@@ -1,0 +1,200 @@
+/* Container for the entire bar */
+.navbarContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  transition: background-color 0.3s ease;
+}
+
+/* Left alignment group */
+.navLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logoImg {
+  width: 40px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.brandName {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+/* Right alignment group */
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Container for the input and icon */
+.searchBox {
+  display: flex;
+  align-items: center;
+  background: rgba(128, 128, 128, 0.1);
+  padding: 6px 14px;
+  border-radius: 20px;
+  width: 180px; 
+  transition: background-color 0.2s ease, width 0.2s ease;
+}
+
+.searchBox:focus-within {
+  background: rgba(128, 128, 128, 0.2);
+  width: 210px; 
+}
+
+.searchInput {
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 0.9rem;
+  color: var(--text-primary); 
+  padding-right: 8px;
+}
+
+.searchInput::placeholder {
+  color: var(--text-primary);
+  opacity: 0.6;
+}
+
+.searchIcon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+/* Rounded, clickable theme button */
+.toggleBtn {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.toggleBtn:hover {
+  background-color: rgba(128, 128, 128, 0.15);
+  transform: scale(1.05);
+}
+
+.menuIcon img {
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+}
+
+/* Secondary Links Bar Layout */
+.subNavbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+  overflow-x: auto; /* Enables smooth horizontal scrolling on mobile */
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch; /* Smooth inertia scrolling for iOS */
+} 
+
+/* Hide scrollbar tracks across browsers */
+.subNavbar::-webkit-scrollbar {
+  display: none;
+} 
+.subNavbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Individual Navigation Tab Option */
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 6px 6px 0 0; 
+  text-decoration: none; 
+  position: relative; 
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navItem:hover {
+  background-color: rgba(128, 128, 128, 0.1);
+}
+
+.navItem img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.navItem span {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* Active Tab Styles */
+.navItem.active span {
+  font-weight: 600;
+}
+
+.navItem.active::after {
+  content: '';
+  position: absolute;
+  bottom: -13px; 
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: #ff6b00; 
+  border-radius: 2px 2px 0 0;
+}
+
+/* Light mode fallback theme filters */
+[data-theme="light"] .navItem:not(.active) img {
+  filter: invert(1) brightness(0.2);
+}
+
+/* ==========================================================================
+   📱 RESPONSIVE BREAKPOINTS (Mobile-First Polish)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  /* Hide search bar on mobile headers (can be moved into your sidebar drawer) */
+  .searchBox {
+    display: none;
+  }
+
+  .brandName {
+    font-size: 1.1rem; /* Slightly smaller text for compact screens */
+  }
+
+  .subNavbar {
+    gap: 8px; /* Tighter gaps so more elements show up before scrolling */
+    padding: 0.6rem 0.8rem;
+  }
+
+  .navItem {
+    padding: 6px 10px;
+  }
+  
+  .navItem.active::after {
+    bottom: -10px; /* Readjust the orange underline height offset for smaller padding */
+  }
+}

@@ -1,0 +1,212 @@
+/* Container holding layout */
+.container {
+  display: flex;
+  flex-direction: row;
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Sidebar Styles */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+}
+
+.profileImageWrapper {
+  width: 100%;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+/* INCREASED PROFILE IMG SIZE FROM 150px TO 180px */
+.profileImg {
+  width: 100%;
+  border-radius: 50%;
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  object-fit: cover;
+}
+
+.name {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text-primary, #333);
+  margin: 0 0 4px 0;
+}
+
+.title {
+  font-size: 1.1rem;
+  color: var(--text-primary, #333);
+  opacity: 0.7;
+  margin: 0 0 16px 0;
+}
+
+.bio {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid rgba(128, 128, 128, 0.2);
+  margin: 16px 0;
+}
+
+.socialLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.linkItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.linkItem img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.linkItem a {
+  color: var(--text-primary, #333);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.linkItem a:hover {
+  color: #ff6b00;
+  text-decoration: underline;
+}
+
+/* Main Content Area styling */
+.mainContent {
+  flex-grow: 1;
+  width: 100%;
+}
+
+.projectList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Clear card separation */
+.projectCard {
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  border-radius: 8px;
+  padding: 20px;
+  background-color: transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.projectCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* REMOVED UNDERLINE AND APPLIED SKY BLUE COLOR FOR NAVLINK */
+.projectLink {
+  text-decoration: none;
+  color: #00a8ff; 
+  display: inline-block;
+  transition: color 0.2s ease;
+}
+
+.projectLink:hover {
+  color: #0088cc; /* Darkens slightly on hover for visual feedback */
+}
+
+.projectCard h2 {
+  font-size: 1.3rem;
+  margin-top: 0;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge {
+  font-size: 0.75rem;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  padding: 2px 8px;
+  border-radius: 12px;
+  opacity: 0.7;
+  color: var(--text-primary, #333); /* Keep badge readable */
+}
+
+.projectCard p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  opacity: 0.85;
+}
+
+/* Meta Data layout */
+.projectMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.85rem;
+  align-items: center;
+}
+
+.projectMeta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.projectMeta img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.projectMeta a {
+  color: #0066cc;
+  text-decoration: none;
+}
+.projectMeta a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive Breakpoint (Tablet & Mobile devices) */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    padding: 16px;
+    gap: 24px;
+  }
+
+  .sidebar {
+    width: 100%;
+    text-align: center;
+  }
+
+  .profileImageWrapper {
+    width: 70%;
+    margin: 0 auto 16px auto;
+  }
+
+  
+
+  .socialLinks {
+    align-items: center;
+  }
+
+  .projectCard h2 {
+    font-size: 1.2rem;
+  }
+}

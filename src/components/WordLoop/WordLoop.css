@@ -1,0 +1,29 @@
+
+.typewriter-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 25vh;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 2rem;
+  font-weight: bold;
+  color: rgb(236, 74, 74);
+  text-align: center;
+}
+
+.cursor {
+  display: inline-block;
+  background-color: rgb(236, 56, 56) ;
+  margin-left: 5px;
+  width: 12px;
+  height: 2.5rem;
+  animation: blink 0.7s infinite;
+  vertical-align: middle;
+}
+
+/* Cursor Blinking Animation */
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}

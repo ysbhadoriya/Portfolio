@@ -1,0 +1,450 @@
+/* Container Base Styles */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Themes Mapping */
+.lightTheme {
+  background-color: #ffffff;
+  color: #1a1a1a;
+}
+.darkTheme {
+  background-color: #121212;
+  color: #f5f5f5;
+}
+
+/* Navigation Links */
+.topNav {
+  margin-bottom: 24px;
+}
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+.backBtn img {
+  width: 16px;
+  height: 16px;
+}
+
+/* Header Component styling */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.titleArea {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.profileImg {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.titleArea h1 {
+  font-size: 1.5rem;
+  margin: 0;
+  font-weight: 700;
+}
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  margin-top: 4px;
+  opacity: 0.8;
+}
+
+.shareArea p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+.shareArea img {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.shareArea img:hover {
+  opacity: 0.7;
+}
+
+.divider {
+  border: 0;
+  height: 1px;
+  background: #e0e0e0;
+  margin: 20px 0 30px 0;
+}
+.darkTheme .divider {
+  background: #333;
+}
+
+/* Layout Grid System */
+.mainGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Left Section Documentation styling */
+.actionButtons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+.actionButtons a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: transform 0.1s;
+}
+.actionButtons a:active {
+  transform: scale(0.98);
+}
+.btnDemo {
+  background-color: #2563eb;
+  color: white !important;
+}
+.btnDemo:hover {
+  background-color: #1d4ed8;
+}
+.btnCode {
+  background-color: #f3f4f6;
+  color: #1f2937 !important;
+}
+.darkTheme .btnCode {
+  background-color: #262626;
+  color: #f3f4f6 !important;
+}
+.btnCode:hover {
+  background-color: #e5e7eb;
+}
+.darkTheme .btnCode:hover {
+  background-color: #333333;
+}
+.actionButtons img {
+  width: 16px;
+  height: 16px;
+}
+
+.readmeTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.4rem;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+}
+.darkTheme .readmeTitle {
+  border-color: #333;
+}
+.readmeTitle img {
+  width: 22px;
+  height: 22px;
+}
+
+.readmeContent h3 {
+  font-size: 1.15rem;
+  margin: 24px 0 10px 0;
+}
+.readmeContent p {
+  line-height: 1.6;
+  opacity: 0.85;
+  margin-bottom: 16px;
+}
+
+.list {
+  padding-left: 20px;
+  margin-bottom: 24px;
+}
+.list li {
+  margin-bottom: 10px;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+.list code {
+  background-color: #f3f4f6;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+.darkTheme .list code {
+  background-color: #262626;
+}
+
+/* Right Sidebar Panel styling */
+.sidebarCard {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 24px;
+}
+.darkTheme .sidebarCard {
+  border-color: #333;
+  background-color: #1a1a1a;
+}
+.sidebarCard h2 {
+  font-size: 1.2rem;
+  margin: 0 0 12px 0;
+}
+
+.aboutText {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  opacity: 0.85;
+  margin-bottom: 16px;
+}
+
+.techTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.techTags span {
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  background-color: #eff6ff;
+  color: #1e40af;
+  border-radius: 20px;
+  font-weight: 500;
+}
+.darkTheme .techTags span {
+  background-color: #1e3a8a;
+  color: #bfdbfe;
+}
+
+.statusCheck {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.statusCheck h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  margin: 0;
+  font-weight: 500;
+}
+.statusCheck img {
+  width: 16px;
+  height: 16px;
+}
+
+.cardDivider {
+  border: 0;
+  height: 1px;
+  background: #e5e7eb;
+  margin: 20px 0;
+}
+.darkTheme .cardDivider {
+  background: #333;
+}
+
+.summaryGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.summaryItem h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  margin: 0 0 4px 0;
+  color: #10b981;
+}
+.summaryItem h3 img {
+  width: 16px;
+  height: 16px;
+}
+.summaryItem p {
+  font-size: 0.88rem;
+  margin: 0;
+  opacity: 0.75;
+  line-height: 1.4;
+}
+/* Website Screenshot Frame */
+.screenshotWrapper {
+  width: 100%;
+  margin-bottom: 32px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  background-color: #f9fafb;
+  transition: border-color 0.3s;
+}
+
+.darkTheme .screenshotWrapper {
+  border-color: #333;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  background-color: #1a1a1a;
+}
+
+.screenshotImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  /* Gives a slight zoom effect when users hover over your layout */
+  transition: transform 0.3s ease; 
+}
+
+.screenshotWrapper:hover .screenshotImg {
+  transform: scale(1.01);
+}
+
+.shareIcon {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.shareIcon:hover img {
+  transform: scale(1.1);
+  transition: transform 0.2s ease;
+}
+/* Gallery Section Layout */
+.galleryContainer {
+  margin: 24px 0 32px 0;
+}
+
+.galleryHeading {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  opacity: 0.8;
+  font-weight: 600;
+}
+
+/* 2-Column Grid for Desktop layouts */
+.screenshotGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.screenshotCard {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  background-color: #f9fafb;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.darkTheme .screenshotCard {
+  border-color: #333;
+  background-color: #1a1a1a;
+}
+
+/* Subtle pop-out animation when hovered */
+.screenshotCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.screenshotImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Subtle overlay caption label for each photo */
+.screenshotCaption {
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-top: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.darkTheme .screenshotCaption {
+  border-color: #333;
+  background-color: #1a1a1a;
+  color: #f3f4f6;
+}
+
+/* ==========================================
+   Responsive Adaptations
+   ========================================== */
+
+/* Automatically shifts down to 1 vertical column on mobile screens */
+@media (max-width: 650px) {
+  .screenshotGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+/* ==========================================================================
+   Responsive Viewport Interventions (Media Queries)
+   ========================================================================== */
+
+/* Tables and Small Desktops */
+@media (max-width: 900px) {
+  .mainGrid {
+    grid-template-columns: 1fr; /* Switch from side-by-side to stacked profile */
+    gap: 30px;
+  }
+  
+  .rightSection {
+    grid-row: 2; /* Forces the summary box underneath documentation text */
+  }
+}
+
+/* Mobile Screen Sizes */
+@media (max-width: 550px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .shareArea {
+    width: 100%;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 12px;
+  }
+  .darkTheme .shareArea {
+    border-color: #333;
+  }
+
+  .actionButtons {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .actionButtons a {
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

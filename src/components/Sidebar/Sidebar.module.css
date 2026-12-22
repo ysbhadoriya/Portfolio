@@ -1,0 +1,272 @@
+/* Sidebar Parent Shell Framework */
+.sidebarContainer {
+  width: 290px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  right: 0;
+  background-color: var(--navbar-bg, #1e1e1e);
+  border-left: 1px solid rgba(128, 128, 128, 0.15);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+ overflow-y: auto;
+  z-index: 100;
+  transition: transform 0.3s ease-in-out, visibility 0.3s;
+}
+
+/* Sidebar Toggle Switch Controllers (On/Off States) */
+.sidebarContainer.open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.sidebarContainer.closed {
+  transform: translateX(100%);
+  visibility: hidden;
+}
+
+/* Floating Sidebar trigger clicker action button */
+.sidebarToggleBtn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 110;
+  background: var(--navbar-bg, #1e1e1e);
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 6px;
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Close Button Positioning */
+.closeBtn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s, transform 0.2s;
+  z-index: 120;
+}
+
+.closeBtn:hover {
+  background-color: rgba(128, 128, 128, 0.15);
+  transform: scale(1.1);
+}
+
+.closeBtn img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+
+
+.sidebarToggleBtn img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Profile header segment alignments */
+.profileHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 44px; /* Space so it sits clear of toggle button */
+}
+
+
+.avatarWrapper img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.profileText h2 {
+  font-size: 1.15rem;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.profileText p {
+  font-size: 0.85rem;
+  margin: 2px 0 0 0;
+  opacity: 0.7;
+}
+
+.bioSection p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin: 0;
+  opacity: 0.8;
+}
+
+/* Project status layout design block */
+.statusSection {
+  background: rgba(128, 128, 128, 0.06);
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.statusTitle {
+  margin: 0 0 6px 0;
+  font-weight: 600;
+}
+
+.statusDetail {
+  margin: 0;
+  opacity: 0.85;
+}
+
+/* 🎯 PREMIUM TOGGLE SWITCH SLIDER (Light / Dark Control) */
+.settingsSection h3, .exploreSection h3, .skillsSection h3, .connectSection h3 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.4;
+  margin: 0 0 12px 0;
+}
+
+.connectSection{
+ margin-bottom: 70px;
+}
+
+.themeToggleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.toggleSwitch {
+  width: 44px;
+  height: 22px;
+  background-color: #ccc;
+  border-radius: 20px;
+  border: none;
+  position: relative;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.2s;
+}
+
+.activeSwitch {
+  background-color: #2ae020; /* Orange switch color on Dark selection */
+}
+
+.switchSlider {
+  width: 16px;
+  height: 16px;
+  background-color: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.2s ease;
+}
+
+.activeSwitch .switchSlider {
+  transform: translateX(22px);
+}
+
+/* Sidebar navigation stack layouts */
+.subNavbar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.navItem:hover {
+  background-color: rgba(128, 128, 128, 0.08);
+}
+
+.navItem img {
+  width: 16px;
+  height: 16px;
+}
+
+/* Orange indicators on Active Tab Selection */
+.navItem.active {
+  background-color: rgba(255, 107, 0, 0.1);
+  color: #ff6b00;
+}
+
+.navItem.active img {
+  filter: none !important;
+}
+
+/* Skills Layout Matrix pill tags */
+.skillsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skillsGrid span {
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  background: rgba(128, 128, 128, 0.1);
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+/* Contact Handles link items rows */
+.socialLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.linkItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.linkItem img {
+  width: 14px;
+  height: 14px;
+}
+
+.linkItem a {
+  color: var(--text-primary);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.linkItem a:hover {
+  color: #ff6b00;
+  text-decoration: underline;
+}
