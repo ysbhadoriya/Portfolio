@@ -1,0 +1,496 @@
+.projects {
+  padding-block: clamp(5rem, 10vw, 8.5rem);
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.headerRow {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  justify-content: space-between;
+}
+
+.heading {
+  font-size: clamp(2.1rem, 4.2vw, 3.5rem);
+  max-width: 18ch;
+}
+
+.headerNote {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  max-width: 42ch;
+}
+
+.storyLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.stickyColumn {
+  display: none;
+}
+
+.previewStage {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stageTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.stageNumber {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.stageTitle {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.stageMediaWrap {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #09090b;
+  aspect-ratio: 16 / 10.5;
+}
+
+.stageImageLink {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.viewOverlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(10, 10, 11, 0.45);
+  backdrop-filter: blur(2px);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.viewBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  background-color: var(--accent);
+  color: #0a0a0b;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transform: translateY(8px) scale(0.94);
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+.stageImageLink:hover .viewOverlay,
+.stageImageLink:focus-visible .viewOverlay,
+.mobileImgWrap:hover .viewOverlay,
+.mobileImgWrap:focus-visible .viewOverlay {
+  opacity: 1;
+}
+
+.stageImageLink:hover .viewBadge,
+.stageImageLink:focus-visible .viewBadge,
+.mobileImgWrap:hover .viewBadge,
+.mobileImgWrap:focus-visible .viewBadge {
+  transform: translateY(0) scale(1);
+}
+
+.stageImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: stageReveal 0.55s var(--ease-out-expo);
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+.previewStage:hover .stageImage {
+  transform: scale(1.03);
+}
+
+@keyframes stageReveal {
+  from {
+    opacity: 0.35;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.stageFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.35rem;
+}
+
+.stageProgress {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.progressPip {
+  width: 18px;
+  height: 3px;
+  border-radius: 999px;
+  background-color: var(--border-strong);
+  transition: width 0.35s var(--ease-out-expo), background-color 0.3s ease;
+}
+
+.progressPipActive {
+  width: 34px;
+  background-color: var(--accent);
+}
+
+.stageCount {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Placeholder CSS Composition for GearSwap */
+.placeholderStage {
+  width: 100%;
+  height: 100%;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(200, 241, 53, 0.1), transparent 55%),
+    linear-gradient(155deg, #131317 0%, #09090b 100%);
+}
+
+.placeholderTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.placeholderBadge {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+}
+
+.placeholderIndex {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.placeholderWireframe {
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.02);
+  overflow: hidden;
+}
+
+.wireHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.wireDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--border-strong);
+}
+
+.wireBar {
+  height: 6px;
+  width: 35%;
+  margin-left: 0.4rem;
+  border-radius: 999px;
+  background-color: var(--border-subtle);
+}
+
+.wireBody {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.wireTitleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.wireTitle {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.wireSub {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.wireGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.wireModule {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.wireModule svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.placeholderNote {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.placeholderNote code {
+  color: var(--text-secondary);
+}
+
+/* Scrolling List Column */
+.listColumn {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.projectCard {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: 20px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  transition: border-color 0.35s ease;
+}
+
+.cardActive,
+.projectCard:hover {
+  border-color: var(--border-strong);
+}
+
+.mobilePreview {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.mobileImgWrap {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.mobileImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+.mobileImgWrap:hover .mobileImg {
+  transform: scale(1.04);
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+.projectNumber {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.projectTitle {
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 600;
+}
+
+.projectSubtitle {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.description {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.contributionBox {
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  background-color: var(--bg-secondary);
+  border-left: 2px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.metaLabel {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.contributionText {
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.featuresWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.featureList {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.featureItem {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.techRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.techTag {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--accent);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background-color: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+@media (min-width: 960px) {
+  .headerRow {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+@media (min-width: 1080px) {
+  .storyLayout {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+
+  .stickyColumn {
+    display: block;
+    position: sticky;
+    top: calc(var(--nav-height) + 2.5rem);
+  }
+
+  .mobilePreview {
+    display: none;
+  }
+}

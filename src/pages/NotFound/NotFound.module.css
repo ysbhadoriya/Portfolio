@@ -1,0 +1,31 @@
+.page {
+  min-height: calc(100vh - 120px);
+  padding-top: var(--nav-height);
+  display: grid;
+  place-items: center;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.code {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 12vw, 8rem);
+  font-weight: 700;
+  line-height: 0.9;
+  color: var(--accent);
+}
+
+.title {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.text {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  max-width: 42ch;
+}

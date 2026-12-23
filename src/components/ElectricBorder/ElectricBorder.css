@@ -1,0 +1,18 @@
+.electric-border-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+}
+
+.electric-border-canvas {
+  position: absolute;
+  top: -18px;
+  left: -18px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.electric-border-content {
+  position: relative;
+  z-index: 2;
+}

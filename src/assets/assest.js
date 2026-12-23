@@ -62,6 +62,11 @@ import spopic3 from "./spopic3.png"
 import spopic4 from "./spopic4.png"
 import gitpic1 from './gitpic1.png'
 import gitpic2 from './gitpic2.png'
+import gearpic1 from  "./gearpic1.png"
+import gearpic2 from  "./gearpic2.png"
+import gearpic3 from  "./gearpic3.png"
+import gearpic4 from  "./gearpic4.png"
+import bcaImg from  "./bca.jpeg"
 
 
 
@@ -70,5 +75,5 @@ import gitpic2 from './gitpic2.png'
 
 export const assets = {
     logo , logoBlack ,searchBlack, searchWhite , openBookBlack , openBookWhite , projectBlack , projectWhite ,
-    awardBlack ,awardWhite , badgeBlack , badgeWhite , contactBlack , contactWhite, hourglassBlack , hourglassWhite , postBlack , postWhite , menuBlack , menuWhite , darkMode , lightMode , profileImg , locationBlack , locationWhite , emailBlack , emailWhite , githubBlack , githubWhite , instagramBlack , instagramWhite , discordBlack , discordWhite , linkedinBlack , linkedinWhite , crossBlack , crossWhite , stack , arrowBlack , arrowWhite , whatsappBlack , whatsappWhite , link , code , check , codeGreen , docpic1 , docpic2, docpic3 , docpic4 , gympic1 , gympic2 , gympic3 , gympic4 , forpic1 , forpic2 , forpic3 , forpic4 , spopic1 , spopic2 , spopic3 , spopic4 , gitpic1 , gitpic2
+    awardBlack ,awardWhite , badgeBlack , badgeWhite , contactBlack , contactWhite, hourglassBlack , hourglassWhite , postBlack , postWhite , menuBlack , menuWhite , darkMode , lightMode , profileImg , locationBlack , locationWhite , emailBlack , emailWhite , githubBlack , githubWhite , instagramBlack , instagramWhite , discordBlack , discordWhite , linkedinBlack , linkedinWhite , crossBlack , crossWhite , stack , arrowBlack , arrowWhite , whatsappBlack , whatsappWhite , link , code , check , codeGreen , docpic1 , docpic2, docpic3 , docpic4 , gympic1 , gympic2 , gympic3 , gympic4 , forpic1 , forpic2 , forpic3 , forpic4 , spopic1 , spopic2 , spopic3 , spopic4 , gitpic1 , gitpic2 , gearpic1 , gearpic2 , gearpic3 , gearpic4 , bcaImg
 }

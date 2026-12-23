@@ -1,0 +1,18 @@
+.splash-cursor-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+}
+
+.splash-cursor-canvas {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .splash-cursor-overlay {
+    display: none !important;
+  }
+}
