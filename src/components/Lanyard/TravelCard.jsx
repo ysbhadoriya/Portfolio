@@ -41,6 +41,10 @@ const TravelCard = () => {
     let currentP = 0;
     let enterProgress = 0;
 
+    // Hide static fallback portrait only while TravelCard is actively mounted
+    const aboutImg = document.querySelector("#about-card-slot img");
+    if (aboutImg) aboutImg.style.opacity = "0";
+
     const st = ScrollTrigger.create({
       trigger: "#home",
       start: "top top",
@@ -50,6 +54,7 @@ const TravelCard = () => {
         targetP = self.progress;
       },
     });
+    ScrollTrigger.refresh();
 
     const tick = (_time, deltaTime) => {
       const heroSlot = document.getElementById("hero-card-slot");
@@ -119,6 +124,7 @@ const TravelCard = () => {
       gsap.ticker.add(tick);
 
     return () => {
+      if (aboutImg) aboutImg.style.opacity = "1";
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("mouseleave", onPointerLeave);
       gsap.ticker.remove(tick);

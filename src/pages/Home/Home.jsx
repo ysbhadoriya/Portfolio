@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useOutletContext } from "react-router-dom";
 import Hero from "../../sections/Hero/Hero";
 import About from "../../sections/About/About";
 import Expertise from "../../sections/Expertise/Expertise";
@@ -11,6 +11,8 @@ import TravelCard from "../../components/Lanyard/TravelCard";
 
 const Home = () => {
   const location = useLocation();
+  const outletContext = useOutletContext();
+  const introDone = outletContext?.introDone ?? true;
 
   useEffect(() => {
     const targetId = location.state?.scrollTo;
@@ -26,7 +28,7 @@ const Home = () => {
 
   return (
     <main id="main-content">
-      <TravelCard />
+      {introDone && <TravelCard />}
       <Hero />
       <About />
       <Expertise />

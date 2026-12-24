@@ -37,7 +37,7 @@ const Expertise = () => {
           ease: MOTION_EASE,
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top 78%",
+            start: "top 90%",
             once: true,
           },
         }

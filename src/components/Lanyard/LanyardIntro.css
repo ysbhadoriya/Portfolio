@@ -130,8 +130,6 @@
   pointer-events: none;
   transform: scale(0.16);
   border-radius: 28px;
-  overflow: hidden;
-  max-height: 100vh;
 }
 
 .site-reveal-wrapper--entering {

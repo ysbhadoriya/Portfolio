@@ -135,7 +135,7 @@
 .heroLanyardWrap {
   width: 100%;
   max-width: 520px;
-  height: clamp(500px, 64vh, 620px);
+  height: clamp(380px, 58vh, 620px);
   will-change: transform;
 }
 

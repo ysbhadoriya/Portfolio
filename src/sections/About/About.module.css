@@ -40,15 +40,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
+  opacity: 1;
   filter: grayscale(18%) contrast(1.04);
-  transition: transform 0.7s var(--ease-out-expo), filter 0.5s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .portrait {
-    opacity: 1;
-  }
+  transition: transform 0.7s var(--ease-out-expo), filter 0.5s ease, opacity 0.25s ease;
 }
 
 .portraitFrame:hover .portrait {

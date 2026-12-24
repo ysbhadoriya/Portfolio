@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
@@ -6,6 +6,7 @@ import ScrollProgress from "./components/ScrollProgress/ScrollProgress";
 import SplashCursor from "./components/SplashCursor/SplashCursor";
 import SmoothScroll from "./components/SmoothScroll/SmoothScroll";
 import LanyardIntro from "./components/Lanyard/LanyardIntro";
+import { ScrollTrigger } from "./utils/motion";
 
 function Layout() {
   const [phase, setPhase] = useState("intro"); // intro | revealing | done
@@ -24,6 +25,15 @@ function Layout() {
   const handleComplete = useCallback(() => {
     setPhase("done");
   }, []);
+
+  useEffect(() => {
+    if (phase === "done") {
+      // Refresh ScrollTrigger after transform & overflow locks are cleared
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh(true);
+      });
+    }
+  }, [phase]);
 
   const wrapperClass =
     phase === "intro"
@@ -53,7 +63,7 @@ function Layout() {
         <ScrollProgress />
         <SplashCursor />
         <Navbar />
-        <Outlet />
+        <Outlet context={{ introDone: phase === "done" }} />
         <Footer />
       </div>
     </>
