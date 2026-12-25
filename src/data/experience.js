@@ -7,7 +7,7 @@ export const experienceData = [
     company: "Trendzup Media Creations",
     // Keep dates, employment type, and location easily editable
     startDate: "Nov 2026",
-    endDate: "May 2026",
+    endDate: "Present",
     employmentType: "Internship",
     location: "New Delhi",
     responsibilities: [

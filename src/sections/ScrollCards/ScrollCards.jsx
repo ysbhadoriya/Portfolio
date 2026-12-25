@@ -76,7 +76,7 @@ function ProjectSpringCard({ project, index }) {
       className={styles.cardContainer}
       initial={reduced ? "onscreen" : "offscreen"}
       whileInView="onscreen"
-      viewport={{ amount: 0.35 }}
+      viewport={{ amount: 0.18 }}
     >
       {/* Responsive tilted SVG splash */}
       <svg
